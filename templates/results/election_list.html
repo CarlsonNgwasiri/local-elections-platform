@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Elections · Bamenda I Results{% endblock %}
+{% block content %}
+<section class="hero"><div class="eyebrow">COMMUNITY RESULTS TRACKER</div><h1>Follow every vote.<br><span>Unit by unit.</span></h1><p>Results reported from polling units across Bamenda I, and clearly marked by verification status from PV</p></section>
+<section class="section"><div class="section-head"><div><div class="eyebrow">ELECTIONS</div><h2>Choose an election</h2></div></div>
+{% if elections %}<div class="election-grid">{% for election in elections %}<a class="election-card" href="{% url 'election_detail' election.pk %}"><span class="card-icon">↗</span><div class="eyebrow">{{ election.area }}</div><h3>{{ election.name }}</h3><p>{% if election.election_date %}{{ election.election_date|date:"F j, Y" }}{% else %}Date to be announced{% endif %}</p><span class="text-link">View results <span>→</span></span></a>{% endfor %}</div>{% else %}<div class="empty-state"><span class="empty-icon">◉</span><h3>Results will appear here</h3><p>No election has been published yet.</p></div>{% endif %}
+</section>
+<section class="notice"><span class="notice-icon">i</span><p><strong>About these figures</strong><br>Always compare them with the original signed procès-verbal (PV).</p></section>
+{% endblock %}

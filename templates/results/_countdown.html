@@ -1,0 +1,16 @@
+<section class="countdown-section" aria-labelledby="countdown-heading">
+  <h2 class="countdown-section-title" id="countdown-heading">{{ countdown_heading }}</h2>
+  <div class="countdown-card">
+    <div class="countdown-topline">
+      <div><div class="countdown-kicker">COUNTDOWN CLOCK</div><h3>{{ countdown_title }}</h3></div>
+      <time class="countdown-date-pill" datetime="{{ countdown_datetime }}">{{ countdown_date|date:"j M Y"|upper }}</time>
+    </div>
+    <div class="countdown-clock" id="election-countdown" data-deadline="{{ countdown_datetime }}" role="timer" aria-label="Countdown to expected results availability">
+      <div class="countdown-unit"><div class="countdown-ring"><svg viewBox="0 0 160 160" width="160" height="160" aria-hidden="true"><circle class="countdown-ring-track" cx="80" cy="80" r="69" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="8"></circle><circle class="countdown-ring-progress" data-countdown-ring="days" cx="80" cy="80" r="69" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"></circle></svg><div class="countdown-ring-value"><strong data-countdown-days>—</strong><span>DAYS</span></div></div></div>
+      <div class="countdown-unit"><div class="countdown-ring"><svg viewBox="0 0 160 160" width="160" height="160" aria-hidden="true"><circle class="countdown-ring-track" cx="80" cy="80" r="69" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="8"></circle><circle class="countdown-ring-progress" data-countdown-ring="hours" cx="80" cy="80" r="69" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"></circle></svg><div class="countdown-ring-value"><strong data-countdown-hours>—</strong><span>HOURS</span></div></div></div>
+      <div class="countdown-unit"><div class="countdown-ring"><svg viewBox="0 0 160 160" width="160" height="160" aria-hidden="true"><circle class="countdown-ring-track" cx="80" cy="80" r="69" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="8"></circle><circle class="countdown-ring-progress" data-countdown-ring="minutes" cx="80" cy="80" r="69" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"></circle></svg><div class="countdown-ring-value"><strong data-countdown-minutes>—</strong><span>MINS</span></div></div></div>
+      <div class="countdown-unit"><div class="countdown-ring"><svg viewBox="0 0 160 160" width="160" height="160" aria-hidden="true"><circle class="countdown-ring-track" cx="80" cy="80" r="69" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="8"></circle><circle class="countdown-ring-progress" data-countdown-ring="seconds" cx="80" cy="80" r="69" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"></circle></svg><div class="countdown-ring-value"><strong data-countdown-seconds>—</strong><span>SECS</span></div></div></div>
+    </div>
+    <p class="countdown-message" id="countdown-message" role="status" aria-live="polite"><time datetime="{{ countdown_datetime }}">{{ countdown_date|date:"l, j F Y" }} at {{ countdown_date|date:"g:i A" }}</time> GMT+1 · Cameroon</p>
+  </div>
+</section>
