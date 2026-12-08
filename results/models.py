@@ -1,5 +1,5 @@
 from datetime import datetime
-from django.core.validators import MinValueValidator
+from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.db.models import Sum
 from zoneinfo import ZoneInfo
@@ -56,6 +56,29 @@ class Party(models.Model):
 
     def __str__(self):
         return f"{self.abbreviation} — {self.name}"
+
+
+class Candidate(models.Model):
+    election = models.ForeignKey(Election, on_delete=models.CASCADE, related_name="candidates")
+    party = models.ForeignKey(Party, on_delete=models.CASCADE, related_name="candidates")
+    name = models.CharField(max_length=160)
+    position = models.PositiveSmallIntegerField(
+        validators=[MinValueValidator(1), MaxValueValidator(31)],
+        help_text="Order in the party list (1–31)",
+    )
+    photo = models.ImageField(upload_to="candidates/%Y/%m/", blank=True)
+
+    class Meta:
+        ordering = ("party__name", "position", "name")
+        constraints = [
+            models.UniqueConstraint(
+                fields=("election", "party", "position"),
+                name="unique_candidate_position_per_party_election",
+            ),
+        ]
+
+    def __str__(self):
+        return f"{self.name} ({self.party.abbreviation}, #{self.position})"
 
 
 class UnitResult(models.Model):

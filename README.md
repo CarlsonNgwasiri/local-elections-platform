@@ -10,6 +10,7 @@ A Django starter application for manually publishing polling-unit election resul
 - Attach multiple procès-verbal (PV), representative, and other evidence images to each unit result.
 - Mark each unit's result as awaiting, provisional, or verified from PV.
 - Publish elections when ready; unpublished elections stay hidden from the public site.
+- Show the 31-candidate municipal lists for RDPC, SDF, and MRC on the landing page, with party tabs and optional candidate photos.
 
 ## Run locally
 
@@ -19,13 +20,14 @@ The project uses SQLite by default (`db.sqlite3` in the project folder). Django 
 python -m pip install -r requirements.txt
 python manage.py migrate
 python manage.py import_polling_units
+python manage.py import_bamenda_candidates
 python manage.py createsuperuser
 python manage.py runserver
 ```
 
 Then visit `http://127.0.0.1:8000/` or `/admin/`. On Windows, `setup_local.ps1` runs dependency installation, migrations, the polling-unit import, and the development server for you. The supplied `data/bamenda_i_polling_units.csv` contains 49 stations and 14,784 registered voters transcribed from the user's provided list. These are previous-election figures and should be confirmed against the current official list before use for an upcoming election. The import command is safe to rerun: it updates matching station names and counts without deleting other polling units. For a throwaway interface preview only, `python manage.py seed_demo` adds explicitly fictional `DEMO ONLY` records; remove those with `python manage.py clear_demo`.
 
-In Admin, create an Election, add Polling Units and Parties, then create a Unit Result for each election/unit pair. Add party rows and photos inside the result form. Set the election to published when the public page is ready.
+The candidate import creates or updates the published 2027 Municipal Elections record and its 93 candidate names. It hides other elections from the public site but keeps their records. In Admin, upload candidate photos and manage the municipal election's polling-unit results. Add party rows and PV or representative evidence photos inside each result form.
 
 When an admin selects a polling unit for a new Unit Result, its registered-voter count is copied into the election-specific result. The count can be edited if that election's voter register differs from the baseline Polling Unit figure.
 

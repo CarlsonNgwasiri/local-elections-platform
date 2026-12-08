@@ -5,6 +5,7 @@
 <section class="page-intro"><a class="back-link" href="{% url 'election_list' %}">← All elections</a><div class="eyebrow">{{ election.area }}</div><h1>{{ election.name }}</h1><p class="muted">Results will be shown here when they become available.</p></section>
 {% include "results/_countdown.html" %}
 <section class="notice"><span class="notice-icon">i</span><p><strong>Results are not available yet</strong><br>The polling-unit results and party totals will appear here after the scheduled release time.</p></section>
+{% include "results/_candidate_list.html" %}
 {% include "results/_polling_units.html" %}
 {% endblock %}
-{% block scripts %}<script src="{% static 'js/countdown.js' %}?v=20261123-3" defer></script>{% endblock %}
+{% block scripts %}<script src="{% static 'js/countdown.js' %}?v=20261123-3" defer></script><script src="{% static 'js/candidate-tabs.js' %}?v=20261208-3" defer></script>{% endblock %}

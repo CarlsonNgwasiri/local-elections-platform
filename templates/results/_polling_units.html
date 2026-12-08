@@ -1,13 +1,11 @@
 <section class="section polling-units-section">
   <div class="section-head">
     <div>
-      <div class="eyebrow">POLLING UNIT REGISTER</div>
-      <h2>All polling units</h2>
+      <div class="polling-register-title">POLLING UNIT REGISTER</div>
     </div>
     <div class="unit-count">{{ polling_unit_count }} units</div>
   </div>
-  <p class="section-note">Polling station names, locations and registered voters for this election. This shared register is used for both elections.</p>
-  <div class="polling-register-wrap">
+  <div class="polling-register-wrap" role="region" aria-label="Polling unit register; scroll to view all units" tabindex="0">
     <table class="polling-register">
       <thead>
         <tr><th>No.</th><th>Polling station</th><th>Location</th><th>Registered voters</th></tr>
@@ -18,7 +16,7 @@
           <td>{{ unit.position }}</td>
           <th scope="row">{{ unit.name }}</th>
           <td>{{ unit.centre|default:"Bamenda I" }}</td>
-          <td>{{ unit.registered_voters }}</td>
+          <td><span class="registered-count">{{ unit.registered_voters }}</span></td>
         </tr>
         {% empty %}
         <tr><td colspan="4" class="polling-register-empty">No polling units have been added yet.</td></tr>

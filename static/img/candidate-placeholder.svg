@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Candidate portrait illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e9f4ef"/><stop offset="1" stop-color="#d5ebe0"/></linearGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#147d64"/><stop offset="1" stop-color="#0d5b49"/></linearGradient>
+  </defs>
+  <circle cx="80" cy="80" r="80" fill="url(#bg)"/>
+  <circle cx="80" cy="59" r="27" fill="#d49b78"/>
+  <path d="M52 57c1-24 13-37 30-37 19 0 29 15 28 36-8-8-18-12-31-12-9 0-19 5-27 13z" fill="#263a32"/>
+  <path d="M29 160c3-35 20-54 51-54s48 19 51 54" fill="url(#shirt)"/>
+  <path d="M66 105l14 18 14-18" fill="#fff" opacity=".9"/>
+</svg>

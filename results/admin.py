@@ -1,7 +1,20 @@
 from django.contrib import admin
 from django.http import JsonResponse
 from django.urls import path, reverse
-from .models import Election, EvidencePhoto, Party, PartyResult, PollingUnit, UnitResult
+from .models import Candidate, Election, EvidencePhoto, Party, PartyResult, PollingUnit, UnitResult
+
+
+@admin.register(Candidate)
+class CandidateAdmin(admin.ModelAdmin):
+    list_display = ("position", "name", "party", "election", "has_photo")
+    list_filter = ("election", "party")
+    search_fields = ("name", "party__name", "party__abbreviation", "election__name")
+    ordering = ("election", "party", "position")
+    autocomplete_fields = ("election", "party")
+
+    @admin.display(boolean=True, description="Photo")
+    def has_photo(self, candidate):
+        return bool(candidate.photo)
 
 
 class PartyResultInline(admin.TabularInline):

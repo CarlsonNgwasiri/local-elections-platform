@@ -1,0 +1,12 @@
+{% load static %}
+{% if candidate_lists %}
+<section class="section candidate-section" aria-labelledby="candidate-title">
+  <div class="section-head"><div><div class="eyebrow">CANDIDATES</div><h2 id="candidate-title">Meet the candidates</h2><p class="muted">{{ election.name }} · Party lists</p></div></div>
+  <div class="candidate-tabs" role="tablist" aria-label="Candidate party lists">
+    {% for list in candidate_lists %}<button class="candidate-tab{% if forloop.first %} is-active{% endif %}" type="button" role="tab" id="candidate-tab-{{ forloop.counter }}" aria-controls="candidate-panel-{{ forloop.counter }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" data-candidate-tab="{{ forloop.counter }}">{{ list.party.abbreviation }} <span>{{ list.candidates|length }}</span></button>{% endfor %}
+  </div>
+  {% for list in candidate_lists %}<div class="candidate-panel"{% if not forloop.first %} hidden{% endif %} role="tabpanel" id="candidate-panel-{{ forloop.counter }}" aria-labelledby="candidate-tab-{{ forloop.counter }}" data-candidate-panel="{{ forloop.counter }}">
+    <div class="candidate-grid">{% for candidate in list.candidates %}<article class="candidate-card"><div class="candidate-photo"><img src="{% if candidate.photo %}{{ candidate.photo.url }}{% else %}{% static 'img/candidate-placeholder.svg' %}{% endif %}" alt="{% if candidate.photo %}Photo of {{ candidate.name }}{% else %}Illustrated candidate avatar{% endif %}" loading="lazy"></div><div class="candidate-name">{{ candidate.name }}</div></article>{% endfor %}</div>
+  </div>{% endfor %}
+</section>
+{% endif %}
